@@ -144,6 +144,9 @@ function blog_custom_enqueue_assets($view) {
     $scripts = array('main', 'side-nav');
     if ($view === 'main') {
         $styles[] = 'main-banner';
+        $styles[] = 'loading';
+        // 在首页首帧前判断本次会话是否需要播放加载动画。
+        wp_enqueue_script('blog-custom-loading', BLOG_CUSTOM_URL . '/js/loading.js', array(), BLOG_CUSTOM_VERSION, false);
     }
     if (in_array($view, array('main', 'articles', 'single', 'archive'), true)) {
         $styles[] = 'reading';

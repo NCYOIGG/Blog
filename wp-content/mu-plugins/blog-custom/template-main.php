@@ -44,6 +44,16 @@ if (!$preview && $blog_view !== 'single') {
 </head>
 <body <?php body_class('blog-site view-' . $blog_view); ?> id="top">
     <?php wp_body_open(); ?>
+    <?php if ($preview) : ?>
+        <div class="blog-loading" aria-hidden="true">
+            <div class="loading-screen" id="loadingScreen">
+                <div class="loading-slogan">OVER THE FRONTIER/INTO THE FRONT</div>
+                <div class="progress-bar" id="progressBar"></div>
+                <div class="progress-text" id="progressText">0%</div>
+            </div>
+            <div class="wipe-mask" id="wipeMask"></div>
+        </div>
+    <?php endif; ?>
     <a class="skip-link" href="#content">跳至正文</a>
     <?php require __DIR__ . '/partials/navigation.php'; ?>
     <main id="content" tabindex="-1">

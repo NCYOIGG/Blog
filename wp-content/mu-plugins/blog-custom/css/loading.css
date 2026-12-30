@@ -1,0 +1,56 @@
+/* 只有脚本确认首次访问时才显示，其他页面和无脚本环境直接展示正文。 */
+.blog-loading { display: none; }
+.blog-loading-active { overflow: hidden; }
+.blog-loading-active .banner-copy { animation-play-state: paused; }
+.blog-loading-active .blog-loading {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100001;
+}
+.blog-loading .loading-screen {
+    position: absolute;
+    inset: 0;
+    background: #111 url('../static/images/bg_loading.png') center / cover no-repeat;
+}
+.blog-loading .loading-slogan {
+    position: absolute;
+    bottom: min(310px, 32vh);
+    right: min(440px, 23vw);
+    color: #999;
+    font: 900 21px/1.8 var(--display);
+    letter-spacing: 3px;
+    opacity: .8;
+}
+.blog-loading .progress-bar {
+    width: 18px;
+    height: var(--progress, 0%);
+    background: var(--color-accent);
+    box-shadow: 0 0 15px var(--color-accent), 0 0 30px #fffa0080;
+}
+.blog-loading .progress-text {
+    position: absolute;
+    left: 20px;
+    top: clamp(0px, calc(var(--progress, 0%) - 45px), 100% - 45px);
+    font: 900 28px/1.6 var(--display);
+    color: var(--color-accent);
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px var(--color-accent);
+}
+.blog-loading .wipe-mask {
+    position: absolute;
+    inset: 0;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+.blog-loading.wiping :is(.progress-bar, .progress-text) { visibility: hidden; }
+@media (orientation: portrait), (max-width: 720px) {
+    .blog-loading .loading-slogan {
+        inset: 50% auto auto 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        font-size: 18px;
+        letter-spacing: 2px;
+    }
+}
