@@ -1,10 +1,10 @@
 <?php
 /**
- * 贡献日历只公开日期与计数。凭据来自服务端环境或未纳入版本管理的本地文件。
+ * 贡献日历和公开项目共用 GitHub 接口，凭据仅在服务端读取。
  */
 defined('ABSPATH') || exit;
 
-function blog_custom_fetch_calendar() {
+function blog_custom_github_query($query, $variables = array()) {
     $token = getenv('BLOG_GITHUB_TOKEN');
     if (!$token) {
         $path = getenv('BLOG_GITHUB_TOKEN_FILE');
@@ -26,8 +26,8 @@ function blog_custom_fetch_calendar() {
 
     $url = 'https://api.github.com/graphql';
     $body = wp_json_encode(array(
-        'query' => 'query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount contributionLevel}}}}}}',
-        'variables' => array('login' => BLOG_CUSTOM_GITHUB_USER),
+        'query' => $query,
+        'variables' => array('login' => BLOG_CUSTOM_GITHUB_USER) + $variables,
     ));
     $headers = array('Authorization' => 'Bearer ' . $token, 'Content-Type' => 'application/json');
     if (wp_http_supports(array('ssl' => true))) {
@@ -63,7 +63,14 @@ function blog_custom_fetch_calendar() {
     }
 
     $result = json_decode($json, true);
-    $weeks = $result['data']['user']['contributionsCollection']['contributionCalendar']['weeks'] ?? array();
+    return empty($result['errors']) ? ($result['data']['user'] ?? null) : null;
+}
+
+function blog_custom_fetch_calendar() {
+    $user = blog_custom_github_query(
+        'query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount contributionLevel}}}}}}'
+    );
+    $weeks = $user['contributionsCollection']['contributionCalendar']['weeks'] ?? array();
     $levels = array('NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE');
     $days = array();
     foreach ($weeks as $week) {

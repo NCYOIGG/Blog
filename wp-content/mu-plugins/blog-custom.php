@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Custom Content
  * Description: 从 Blog 主题迁移的自定义内容，包含页面模板、样式和脚本。
- * Version: 1.2.0
+ * Version: 1.3.0
  * Author: NCYOIGG
  */
 
@@ -10,13 +10,14 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('BLOG_CUSTOM_VERSION', '1.2.0');
+define('BLOG_CUSTOM_VERSION', '1.3.0');
 define('BLOG_CUSTOM_DIR', plugin_dir_path(__FILE__) . 'blog-custom');
 define('BLOG_CUSTOM_URL', plugin_dir_url(__FILE__) . 'blog-custom');
 
 define('BLOG_CUSTOM_GITHUB_USER', 'NCYOIGG');
 define('BLOG_CUSTOM_GITHUB_URL', 'https://github.com/' . BLOG_CUSTOM_GITHUB_USER);
 require_once BLOG_CUSTOM_DIR . '/github.php';
+require_once BLOG_CUSTOM_DIR . '/projects.php';
 
 // 只统一博主的公开署名，保留其他作者及后台登录名。
 add_filter('the_author', function ($name) {
@@ -153,6 +154,7 @@ function blog_custom_enqueue_assets($view) {
     }
     if ($view === 'main' || $view === 'projects') {
         $styles[] = 'portfolio';
+        $scripts[] = 'portfolio';
     }
     if ($view === 'main' || $view === 'about') {
         $styles[] = 'github';

@@ -122,3 +122,108 @@
         gap: 28px;
     }
 }
+
+/* 项目页沿时间轴展开，首页保留三个最新仓库的图稿。 */
+.portfolio-list > li, .portfolio-copy { min-width: 0; }
+.portfolio-copy p { overflow-wrap: anywhere; }
+.portfolio-stack {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+}
+.portfolio-stack:empty { display: none; }
+.portfolio-stack time { margin-left: auto; }
+.portfolio-language { display: inline-flex; align-items: center; gap: 7px; }
+.portfolio-language::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    background: var(--language);
+    border: 1px solid #8885;
+    border-radius: 50%;
+}
+.portfolio-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    padding-bottom: 14px;
+    font: 14px/1.6 var(--mono);
+    border-bottom: 2px solid var(--color-black);
+}
+.portfolio-count { font-weight: 700; }
+.portfolio-sync { font-size: 13px; color: var(--color-gray); }
+.portfolio-notice:not(:empty) { padding: 20px 0; font-size: 14px; color: var(--color-gray-dark); }
+.portfolio-timeline {
+    display: block;
+    --axis: 148px;
+    --offset: clamp(24px, 4cqi, 52px);
+}
+.portfolio-timeline .portfolio-link {
+    display: grid;
+    grid-template-columns: var(--axis) minmax(0, 1fr);
+    position: relative;
+    border: none;
+}
+.portfolio-timeline .portfolio-link::before,
+.portfolio-timeline .portfolio-link::after {
+    content: '';
+    position: absolute;
+    left: var(--axis);
+}
+.portfolio-timeline .portfolio-link::before {
+    width: 1px;
+    inset-block: 0;
+    background: var(--color-gray-lighter);
+}
+.portfolio-timeline .portfolio-link::after {
+    top: 38px;
+    width: 10px;
+    height: 10px;
+    background: var(--color-white);
+    border: 2px solid var(--color-black);
+    transform: translateX(-50%) rotate(45deg);
+}
+.portfolio-timeline li:first-child .portfolio-link::after,
+.portfolio-timeline .portfolio-link:is(:hover,:focus-visible)::after {
+    background: var(--color-accent);
+    border-color: #161616;
+    box-shadow: 0 0 0 3px var(--color-accent);
+}
+.portfolio-timeline time {
+    padding-top: 31px;
+    font: 700 16px/1.5 var(--mono);
+    letter-spacing: .025em;
+}
+.portfolio-timeline time span {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--color-gray);
+}
+.portfolio-timeline .portfolio-copy {
+    margin-left: var(--offset);
+    padding: 28px 0;
+    border-bottom: 1px solid var(--color-gray-lighter);
+}
+.portfolio-timeline .portfolio-stack { padding-top: 2px; font-size: 13px; }
+.portfolio-timeline .portfolio-heading h2 { font-size: clamp(19px, 2.25cqi, 26px); }
+.portfolio-timeline .portfolio-copy p { font-size: 15px; max-width: 62em; }
+.portfolio-timeline .portfolio-heading svg { box-sizing: content-box; padding: 8px; }
+.portfolio-timeline .portfolio-link:is(:hover,:focus-visible) .portfolio-heading svg {
+    color: #111;
+    background: var(--color-accent);
+}
+@container (max-width: 620px) {
+    .portfolio-timeline { --axis: 7px; --offset: 28px; }
+    .portfolio-timeline .portfolio-link { display: block; }
+    .portfolio-timeline .portfolio-link::after { top: 29px; }
+    .portfolio-timeline time { display: block; padding: 24px 0 0 var(--offset); font-size: 14px; }
+    .portfolio-timeline time span { display: inline; margin-left: 6px; }
+    .portfolio-timeline .portfolio-copy { padding: 8px 0 20px; gap: 7px; }
+    .portfolio-timeline .portfolio-heading svg { padding: 4px; }
+    .portfolio-timeline .portfolio-copy p { font-size: 14px; }
+}
