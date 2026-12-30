@@ -232,6 +232,24 @@ add_action('wp', function () {
     }
 });
 
+// PHP 内置服务器不会自动补齐后台目录的斜杠，导致菜单相对链接指向站点根目录。
+add_action('init', function () {
+    if (PHP_SAPI !== 'cli-server' || !is_admin() || !in_array($_SERVER['REQUEST_METHOD'], array('GET', 'HEAD'), true)) {
+        return;
+    }
+
+    $admin_url = admin_url();
+    $path = wp_parse_url(wp_unslash($_SERVER['REQUEST_URI']), PHP_URL_PATH);
+    if ($path !== untrailingslashit(wp_parse_url($admin_url, PHP_URL_PATH))) {
+        return;
+    }
+
+    $query = wp_unslash($_SERVER['QUERY_STRING'] ?? '');
+    if (wp_safe_redirect($admin_url . ($query !== '' ? '?' . $query : ''), 302)) {
+        exit;
+    }
+}, 1);
+
 // PHP 内置服务器会提前解码 PATH_INFO，导致 WordPress 无法从原始地址中分离 index.php。
 // 仅在两者编码不一致时，让 WordPress 直接用原始请求路径匹配固定链接。
 add_filter('do_parse_request', function ($parse) {
