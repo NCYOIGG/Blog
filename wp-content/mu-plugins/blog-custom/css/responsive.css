@@ -1,255 +1,74 @@
-/* ==================== 响应式设计 ==================== */
-
-/* 宽度断点 */
-@media (max-width: 1200px) {
-    .article-container {
-        grid-template-columns: 180px 1fr;
-        gap: 40px;
-    }
-
-    .main-banner {
-        padding: 100px 60px 60px;
-    }
-
-    .article-section {
-        padding: 60px;
-    }
-}
-
-@media (max-width: 1024px) {
+/* 同一宽度断点兼顾手机横屏与窄窗口。 */
+@media (max-width: 800px) {
+    :root { --gutter: clamp(20px, 5.6vw, 42px); }
+    html { scroll-padding-top: 64px; }
+    body.blog-site { padding: 0; }
     .side-nav {
-        height: 50px;
-        padding: 0 10px;
-    }
-
-    .nav-menu {
-        gap: 10px;
-    }
-
-    .nav-text {
-        font-size: 8px;
-    }
-
-    .main-banner {
-        padding: 80px 40px 60px;
-    }
-
-    .article-section {
-        padding: 60px 40px;
-    }
-
-    .article-container {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .article-sidebar {
+        position: sticky;
+        inset: var(--wp-admin--admin-bar--height, 0px) auto auto;
+        width: 100%;
+        height: 64px;
+        flex: none;
         flex-direction: row;
+        justify-content: space-between;
         align-items: center;
-        flex-wrap: wrap;
-        gap: 20px;
+        padding: 0 var(--gutter);
+        border: 0;
+        border-bottom: 1px solid var(--color-gray-lighter);
     }
-
-    .article-meta {
-        flex-direction: row;
-        align-items: center;
-        gap: 16px;
+    .side-brand { height: 100%; border: 0; padding: 0; gap: 10px; }
+    .side-brand img { width: 36px; height: 36px; }
+    .side-nav .nav-toggle-btn, .js .side-nav:not(.is-open) #navMenu { display: none; }
+    .js .menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; }
+    .is-open .menu-toggle svg { transform: rotate(90deg); }
+    #navMenu {
+        position: absolute;
+        inset: 100% 0 auto;
+        max-height: calc(100dvh - 64px - var(--wp-admin--admin-bar--height, 0px));
+        background: var(--color-white);
+        padding: 10px var(--gutter) 16px;
+        border-bottom: 1px solid var(--color-gray-lighter);
+        box-shadow: 0 18px 22px #0001;
+        gap: 4px;
     }
-
-    .article-author {
-        padding-top: 0;
-        border-top: none;
-        margin-left: auto;
-    }
-
-    .main-banner-decoration {
-        display: none;
-    }
-
-    .footer-section {
-        padding: 60px 40px;
-    }
-}
-
-@media (max-width: 768px) {
-    .side-nav {
-        height: 45px;
-        padding: 0 8px;
-    }
-
-    .nav-logo {
-        width: 30px;
-        height: 30px;
-        margin-right: 15px;
-        font-size: 12px;
-    }
-
-    .nav-menu {
-        gap: 8px;
-    }
-
-    .nav-text {
-        font-size: 7px;
-        letter-spacing: 1px;
-    }
-
-    .nav-bottom {
-        margin-top: 0;
-        margin-left: auto;
-    }
-
+    html:not(.js) .side-nav { position: static; display: block; height: auto; }
+    html:not(.js) #navMenu { position: static; }
+    .side-nav .nav-item { min-height: 46px; justify-content: flex-start; padding-inline: 18px; font-size: 15px; }
+    .nav-tools { display: flex; padding-top: 6px; }
+    .nav-tools .nav-item { flex: 1; }
+    .blog-site main > section:not(.main-banner) { padding-block: 52px; }
     .main-banner {
-        margin-top: 45px;
-        padding: 60px 20px;
-        min-height: 50vh;
+        min-height: calc(100svh - 64px);
+        align-items: flex-end;
+        background-position: 62% center;
+        padding-block: 110px 54px;
     }
-
-    .main-banner-title {
-        font-size: 36px;
-    }
-
-    .article-section {
-        padding: 40px 20px;
-    }
-
-    .article-title {
-        font-size: 24px;
-    }
-
-    .footer-section {
-        padding: 40px 20px;
-    }
-
-    .footer-content {
-        flex-direction: column;
-        gap: 20px;
-        text-align: center;
-    }
+    .main-banner::before { background: linear-gradient(10deg, #0a0b0eed 0%, #11121888 43%, transparent 78%); }
+    .main-banner h1 { font-size: clamp(68px, 15vw, 108px); margin-block: 22px; }
+    .main-banner-description { max-width: 18em; font-size: 15px; }
+    .banner-index { bottom: 70px; letter-spacing: .06em; gap: 7px; font-size: 11px; }
+    .banner-index i { width: 34px; }
+    .about-profile { grid-template-columns: 1fr; gap: 20px; }
+    .about-profile img { width: 108px; height: 108px; }
+    .section-title { font-size: clamp(28px, 7.4vw, 44px); }
+    .section-header-content .section-subtitle { margin-top: 7px; font-size: 13px; }
+    .view-more-btn { font-size: 12px; gap: 6px; padding: 12px 10px; }
+    .contact-list a, .contact-list > div > a { font-size: clamp(18px, 4.5vw, 32px); display: block; overflow-wrap: anywhere; }
+    .contact-list span { width: auto; display: block; margin-bottom: 6px; }
+    .contact-list > a { position: relative; padding-right: 30px; }
+    .contact-list i { position: absolute; top: 32%; right: 0; }
+    .contact-list button { padding: 10px; font-size: 13px; }
+    .footer-content { flex-wrap: wrap; gap: 6px; }
+    .footer-content span { order: 1; flex-basis: 100%; }
 }
-
-/* ==================== 竖屏模式样式 ==================== */
-@media (orientation: portrait) {
-    /* 隐藏横屏侧边栏 */
-    .side-nav {
-        display: none;
-    }
-
-    /* 主内容区域调整 */
-    .main-content {
-        margin-left: 0 !important;
-        margin-top: 0;
-    }
-
-    /* 竖屏模式下 main-banner 从视口顶部开始，覆盖导航栏 */
-    .main-banner {
-        margin-top: -60px;  /* 向上偏移导航栏高度，让背景图片从顶部开始 */
-        padding-top: 60px;  /* 内容从导航栏下方开始 */
-    }
-
-    /* Hero 内容调整 */
-    .main-banner-content {
-        max-width: 100%;
-        margin-left: -5%;
-        margin-top: -85%;
-        padding: 0 20px;
-    }
-
-    .main-banner-title {
-        font-size: clamp(36px, 12vw, 72px);
-    }
-
-    .main-banner-description {
-        font-size: 16px;
-    }
-
-    /* 装饰元素隐藏 */
-    .main-banner-decoration {
-        display: none;
-    }
-
-    /* 文章区域调整 */
-    .article-container {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
-
-    .article-sidebar {
-        order: 2;
-    }
-
-    .article-content {
-        order: 1;
-    }
+@media (max-width: 380px) {
+    .section-title { font-size: 25px; }
+    .view-more-btn { padding-inline: 6px; font-size: 11px; }
+    .banner-index { display: none; }
+    .contact-list > div { flex-wrap: wrap; }
+    .contact-list button { margin-left: 0; }
 }
-
-/* ==================== 方向响应 ==================== */
-
-/* 横屏设备 - 导航栏在左侧 */
-@media (orientation: landscape) {
-    .side-nav {
-        display: flex;
-    }
-
-    .main-content {
-        margin-left: var(--nav-sidebar-collapsed);
-    }
-
-    .main-banner {
-        padding: 80px 60px;
-    }
-
-    .main-banner-content {
-        max-width: 500px;
-        margin-left: 0%;
-        margin-top: -27%;
-    }
-
-    .article-container {
-        grid-template-columns: 250px 1fr;
-    }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .blog-site, .blog-site * { transition: none !important; animation: none !important; }
 }
-
-/* 大屏幕横屏 */
-@media (orientation: landscape) and (min-width: 1400px) {
-    .main-banner-content {
-        max-width: 600px;
-        margin-left: 2%;
-        margin-top: -27%;
-    }
-
-    .main-banner-title {
-        font-size: clamp(48px, 7vw, 120px);
-    }
-}
-
-/* 中等屏幕横屏 */
-@media (orientation: landscape) and (max-width: 1200px) {
-    .main-banner-content {
-        max-width: 450px;
-        margin-left: -2%;
-        margin-top: -20%;
-    }
-
-    .main-banner {
-        padding: 60px 40px;
-    }
-}
-
-/* 小屏幕横屏 */
-@media (orientation: landscape) and (max-width: 900px) {
-    .main-banner-content {
-        max-width: 100%;
-        margin-left: 0;
-        margin-top: 0;
-        padding: 0 20px;
-    }
-
-    .main-banner {
-        padding: 40px 20px;
-    }
-
-    .main-banner-title {
-        font-size: clamp(32px, 6vw, 60px);
-    }
-}
-

@@ -1,0 +1,124 @@
+/* 项目图版跟随可用栏宽排列，展开侧边栏时也能保留可读的行长。 */
+.projects-container {
+    container-type: inline-size;
+}
+
+.portfolio-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 28px);
+    list-style: none;
+    padding: 0;
+    counter-reset: project;
+}
+
+.portfolio-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: var(--color-black);
+    counter-increment: project;
+    border-bottom: 1px solid var(--color-gray-lighter);
+}
+
+.portfolio-drawing {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: clamp(136px, 15cqi, 176px);
+    color: #eee;
+    background: #18191b radial-gradient(#ffffff24 0.8px, transparent 1px) center / 14px 14px;
+}
+
+.portfolio-drawing::before {
+    content: counter(project, decimal-leading-zero);
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    color: var(--color-accent);
+    font: 600 12px/1.2 ui-monospace, Consolas, monospace;
+    letter-spacing: 1px;
+}
+
+.portfolio-drawing svg {
+    width: min(50%, 172px);
+}
+
+.portfolio-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 0;
+}
+
+.portfolio-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.portfolio-heading :is(h2, h3) {
+    margin: 0;
+    font-size: clamp(19px, 2cqi, 24px);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.portfolio-heading svg {
+    flex: none;
+}
+
+.portfolio-copy p {
+    font-size: 14px;
+    color: var(--color-gray-dark);
+}
+
+.portfolio-stack {
+    margin-top: auto;
+    padding-top: 8px;
+    color: var(--color-gray-dark);
+    font: 500 12px/1.5 ui-monospace, Consolas, monospace;
+}
+
+.portfolio-link:is(:hover, :focus-visible) {
+    border-color: currentColor;
+}
+
+.portfolio-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+.portfolio-link:is(:hover, :focus-visible) .portfolio-drawing {
+    box-shadow: inset 0 -4px var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .portfolio-link svg {
+        transition: transform var(--transition-normal);
+    }
+
+    .portfolio-link:is(:hover, :focus-visible) .portfolio-drawing svg {
+        transform: scale(1.06);
+    }
+
+    .portfolio-link:is(:hover, :focus-visible) .portfolio-heading svg {
+        transform: translate(2px, -2px);
+    }
+}
+
+@container (max-width: 780px) {
+    .portfolio-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (max-width: 532px) {
+    .portfolio-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+}

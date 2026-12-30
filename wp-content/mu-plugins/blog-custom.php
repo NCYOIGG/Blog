@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Custom Content
  * Description: 从 Blog 主题迁移的自定义内容，包含页面模板、样式和脚本。
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: NCYOIGG
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('BLOG_CUSTOM_VERSION', '1.1.0');
+define('BLOG_CUSTOM_VERSION', '1.2.0');
 define('BLOG_CUSTOM_DIR', plugin_dir_path(__FILE__) . 'blog-custom');
 define('BLOG_CUSTOM_URL', plugin_dir_url(__FILE__) . 'blog-custom');
 
@@ -138,78 +138,37 @@ function blog_custom_widgets_init() {
 }
 add_action('widgets_init', 'blog_custom_widgets_init');
 
-/**
- * 加载样式和脚本
- */
-function blog_custom_enqueue_assets() {
-    // CSS 模块（按依赖顺序加载）
-    $css_modules = array(
-        'variables'    => 'css/variables.css',
-        'loading'      => 'css/loading.css',
-        'main-banner'  => 'css/main-banner.css',
-        'article'      => 'css/article.css',
-        'article-list' => 'css/article-list.css',
-        'section'      => 'css/section.css',
-        'footer'       => 'css/footer.css',
-        'animations'   => 'css/animations.css',
-        'side-nav'     => 'css/side-nav.css',
-        'mobile-nav'   => 'css/mobile-nav.css',
-        'dark-mode'    => 'css/dark-mode.css',
-        'github'       => 'css/github.css',
-        'responsive'   => 'css/responsive.css',
-    );
-
-    foreach ($css_modules as $handle => $file) {
-        wp_enqueue_style(
-            'blog-custom-' . $handle,
-            BLOG_CUSTOM_URL . '/' . $file,
-            array(),
-            BLOG_CUSTOM_VERSION
-        );
+// 只为博客模板加载资源。普通 WordPress 页面继续使用自身样式。
+function blog_custom_enqueue_assets($view) {
+    $styles = array('variables', 'side-nav', 'section', 'footer');
+    $scripts = array('main', 'side-nav');
+    if ($view === 'main') {
+        $styles[] = 'main-banner';
     }
-
-    // 脚本文件
-    wp_enqueue_script(
-        'blog-custom-main',
-        BLOG_CUSTOM_URL . '/js/main.js',
-        array(),
-        BLOG_CUSTOM_VERSION,
-        true
-    );
-
-    wp_enqueue_script(
-        'blog-custom-side-nav',
-        BLOG_CUSTOM_URL . '/js/side-nav.js',
-        array(),
-        BLOG_CUSTOM_VERSION,
-        true
-    );
-
-    wp_enqueue_script(
-        'blog-custom-mobile-nav',
-        BLOG_CUSTOM_URL . '/js/mobile-nav.js',
-        array(),
-        BLOG_CUSTOM_VERSION,
-        true
-    );
-
-    wp_enqueue_script(
-        'blog-custom-github',
-        BLOG_CUSTOM_URL . '/js/github.js',
-        array(),
-        BLOG_CUSTOM_VERSION,
-        true
-    );
-    
-
+    if (in_array($view, array('main', 'articles', 'single', 'archive'), true)) {
+        $styles[] = 'reading';
+    }
+    if ($view === 'main' || $view === 'projects') {
+        $styles[] = 'portfolio';
+    }
+    if ($view === 'main' || $view === 'about') {
+        $styles[] = 'github';
+        $scripts[] = 'github';
+    }
+    $styles[] = 'responsive';
+    foreach ($styles as $key) {
+        wp_enqueue_style('blog-custom-' . $key, BLOG_CUSTOM_URL . '/css/' . $key . '.css', array(), BLOG_CUSTOM_VERSION);
+    }
+    foreach ($scripts as $key) {
+        wp_enqueue_script('blog-custom-' . $key, BLOG_CUSTOM_URL . '/js/' . $key . '.js', array(), BLOG_CUSTOM_VERSION, true);
+    }
 }
-add_action('wp_enqueue_scripts', 'blog_custom_enqueue_assets');
 
 /**
  * 自定义摘录长度
  */
 function blog_custom_excerpt_length($length) {
-    return 20;
+    return 80;
 }
 add_filter('excerpt_length', 'blog_custom_excerpt_length');
 
@@ -244,16 +203,6 @@ function blog_custom_body_classes($classes) {
 add_filter('body_class', 'blog_custom_body_classes');
 
 /**
- * 预加载资源
- */
-function blog_custom_preload_resources() {
-    echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
-    echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
-    echo '<link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" as="style">' . "\n";
-}
-add_action('wp_head', 'blog_custom_preload_resources', 1);
-
-/**
  * 清理WordPress头部
  */
 function blog_custom_cleanup_head() {
@@ -264,62 +213,62 @@ function blog_custom_cleanup_head() {
 }
 add_action('init', 'blog_custom_cleanup_head');
 
-/**
- * 覆盖页面模板 - 使用 template_redirect 在 WordPress 判定 404 之前拦截
- */
+// 作者归档、文档标题和订阅链接使用同一公开署名，不更改数据库中的用户资料。
+add_action('wp', function () {
+    if (is_author()) {
+        $author = get_queried_object();
+        if ($author instanceof WP_User && strcasecmp($author->user_nicename, BLOG_CUSTOM_GITHUB_USER) === 0) {
+            $author->display_name = BLOG_CUSTOM_GITHUB_USER;
+            add_filter('feed_links_extra_args', function ($args) {
+                $args['authortitle'] = '%1$s %2$s ' . BLOG_CUSTOM_GITHUB_USER . ' 的文章订阅';
+                return $args;
+            });
+        }
+    }
+});
+
+// 复用同一套页面外壳。白名单兼容查询参数、固定链接和旧页面模板。
 function blog_custom_template_redirect() {
-    // 只在前台执行
-    if (is_admin()) {
+    if (is_admin() || is_feed() || is_embed() || is_trackback()) {
+        return;
+    }
+    $section = isset($_GET['section']) && is_string($_GET['section']) ? sanitize_key(wp_unslash($_GET['section'])) : '';
+    $path = trim((string) wp_parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
+    $views = array('articles', 'projects', 'about', 'contact');
+    $blog_view = in_array($section, $views, true) ? $section : '';
+    if (!$blog_view) {
+        foreach ($views as $view) {
+            if ($path === $view || is_page($view) || is_page_template("template-$view.php")) {
+                $blog_view = $view;
+                break;
+            }
+        }
+    }
+    if (!$blog_view && $section !== '' && is_front_page()) {
+        $blog_view = 'missing';
+    }
+    if (!$blog_view && (is_author() || is_category() || is_tag() || is_date() || is_search())) {
+        $blog_view = 'archive';
+    }
+    if (!$blog_view && is_singular('post')) {
+        $blog_view = 'single';
+    }
+    if (!$blog_view && ((is_front_page() && !is_paged()) || is_page(array('home', 'main-blog')) || is_page_template(array('template-main.php', 'page-main-blog.php')))) {
+        $blog_view = 'main';
+    }
+    if (!$blog_view) {
         return;
     }
 
-    $request_uri = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
-    $page_param = isset($_GET['section']) ? sanitize_text_field($_GET['section']) : '';
-
-    // 文章列表页模板 - 支持查询参数、URL slug、页面 slug
-    if ($page_param === 'articles' || $request_uri === 'articles' || is_page('articles') || is_page_template('template-articles.php')) {
-        $custom_template = BLOG_CUSTOM_DIR . '/template-articles.php';
-        if (file_exists($custom_template)) {
-            include($custom_template);
-            exit;
-        }
+    if ($blog_view === 'missing') {
+        status_header(404);
+        nocache_headers();
+    } elseif (is_404()) {
+        status_header(200);
     }
-
-    // Projects 页面模板
-    if ($page_param === 'projects' || $request_uri === 'projects' || is_page('projects') || is_page_template('template-projects.php')) {
-        $custom_template = BLOG_CUSTOM_DIR . '/template-projects.php';
-        if (file_exists($custom_template)) {
-            include($custom_template);
-            exit;
-        }
-    }
-
-    // About 页面模板
-    if ($page_param === 'about' || $request_uri === 'about' || is_page('about') || is_page_template('template-about.php')) {
-        $custom_template = BLOG_CUSTOM_DIR . '/template-about.php';
-        if (file_exists($custom_template)) {
-            include($custom_template);
-            exit;
-        }
-    }
-
-    // Contact 页面模板
-    if ($page_param === 'contact' || $request_uri === 'contact' || is_page('contact') || is_page_template('template-contact.php')) {
-        $custom_template = BLOG_CUSTOM_DIR . '/template-contact.php';
-        if (file_exists($custom_template)) {
-            include($custom_template);
-            exit;
-        }
-    }
-
-    // 主页模板 - 仅在真正的前台首页时使用
-    if ((is_front_page() && !is_paged()) || is_page('home') || is_page('main-blog') || is_page_template('template-main.php') || is_page_template('page-main-blog.php')) {
-        $custom_template = BLOG_CUSTOM_DIR . '/template-main.php';
-        if (file_exists($custom_template)) {
-            include($custom_template);
-            exit;
-        }
-    }
+    blog_custom_enqueue_assets($blog_view);
+    require BLOG_CUSTOM_DIR . '/template-main.php';
+    exit;
 }
 add_action('template_redirect', 'blog_custom_template_redirect', 1);
 

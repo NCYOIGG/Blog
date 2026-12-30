@@ -15,6 +15,16 @@
         grid.style.setProperty('--weeks', columns);
         const cells = [];
         let active = days.length - 1;
+        // 共用同一组日期按钮，宽度变化时只重新排列，不重建焦点。
+        function positionCell(element, week, row) {
+            element.style.setProperty('--column', week + 1);
+            element.style.setProperty('--row', row);
+            for (const [size, width] of [['small', 27], ['mini', 18]]) {
+                const column = week % width;
+                element.style.setProperty('--' + size + '-column', column + 1);
+                element.style.setProperty('--' + size + '-row', row + 8 * Math.floor(week / width));
+            }
+        }
         let lastMonth = -4;
         let total = 0;
         let busy = 0;
@@ -24,7 +34,7 @@
             if (date.endsWith('-01') && week - lastMonth > 2 && columns - week > 1) {
                 const month = document.createElement('span');
                 month.textContent = Number(date.slice(5, 7)) + '月';
-                month.style.gridArea = '1 / ' + (week + 1);
+                positionCell(month, week, 1);
                 grid.append(month);
                 lastMonth = week;
             }
@@ -33,7 +43,7 @@
             const cell = document.createElement('button');
             cell.type = 'button';
             cell.dataset.level = level;
-            cell.style.gridArea = (position % 7 + 2) + ' / ' + (week + 1);
+            positionCell(cell, week, position % 7 + 2);
             cell.tabIndex = index === active ? 0 : -1;
             const label = date + ' · ' + count + ' 次贡献';
             cell.setAttribute('aria-label', label);
@@ -58,7 +68,6 @@
         summary.textContent = '过去一年 ' + total + ' 次贡献 · ' + busy + ' 个活跃日';
         output.textContent = '更新于 ' + updated;
         scroll.hidden = caption.hidden = false;
-        scroll.scrollLeft = scroll.scrollWidth;
     }
     fetch(panel.dataset.calendar, { credentials: 'omit' })
         .then(response => response.json())

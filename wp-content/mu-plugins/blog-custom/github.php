@@ -113,7 +113,7 @@ function blog_custom_github_panel() {
     <section class="github-panel" aria-label="GitHub 贡献热力图" data-calendar="<?php echo esc_url(rest_url('blog/v1/calendar')); ?>">
         <header>
             <h3>GitHub 贡献</h3>
-            <a href="<?php echo esc_url(BLOG_CUSTOM_GITHUB_URL); ?>" target="_blank" rel="noopener noreferrer">@<?php echo esc_html(BLOG_CUSTOM_GITHUB_USER); ?> ↗</a>
+            <a href="<?php echo esc_url(BLOG_CUSTOM_GITHUB_URL); ?>" target="_blank" rel="noopener noreferrer">@<?php echo esc_html(BLOG_CUSTOM_GITHUB_USER); ?> <svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
         </header>
         <p class="github-summary" role="status">在 GitHub 查看过去一年的贡献记录</p>
         <div class="github-scroll" hidden>

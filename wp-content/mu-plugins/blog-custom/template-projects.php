@@ -1,460 +1,110 @@
 <?php
-/**
- * Template Name: Projects
- * Description: 项目展示页
- */
+defined('ABSPATH') || exit;
+
+// 首页只展示前三项。摘要和图稿随站点发布，浏览项目无需调用 GitHub 接口。
+$portfolio_preview = $blog_view === 'main';
+$portfolio_items = array(
+    'safety-platform' => array(
+        'title' => 'BuildSafe',
+        'summary' => '从建筑工地视频中识别安全帽佩戴情况和烟火隐患，记录告警与人工复核结果。',
+        'stack' => 'Java / Spring Cloud / ONNX',
+        'drawing' => 'M44 60h72v8H44z M50 60v-5a30 30 0 0 1 24-30 M110 60v-5a30 30 0 0 0-24-30 M74 44V21h12v23 M57 56a24 24 0 0 1 9-18 M103 56a24 24 0 0 0-9-18',
+        'accent' => 'M28 29V12h17 M115 12h17v17 M28 61v17h17 M115 78h17V61 M16 50h128',
+    ),
+    'Smart_Energy' => array(
+        'title' => 'Smart Energy',
+        'summary' => '按校园楼宇和设备采集用能数据，统计能耗变化，并对异常用量发出告警。',
+        'stack' => 'Java / Spring Boot / MySQL',
+        'drawing' => 'M20 74h120 M31 74V42h16 M48 74V28l28-15 21 11v4 M75 13v16 M103 38h24v36 M56 36v6m0 5v6m0 5v6 M65 31v6m0 5v6 M111 45v6m0 5v6 M119 45v6m0 5v6',
+        'accent' => 'M93 25 71 53h13l-5 19 23-30H88z',
+    ),
+    'Blog' => array(
+        'title' => 'NCYOIGG Blog',
+        'summary' => '你正在浏览的博客。通过 WordPress 自定义插件组织页面模板、导航和明暗主题。',
+        'stack' => 'WordPress / PHP / JavaScript',
+        'drawing' => 'M27 13h106v64H27z M27 26h106 M35 20h3m4 0h3m4 0h3 M42 26v51 M34 36h2m-2 8h2m-2 8h2 M55 63h45',
+        'accent' => 'M57 54 70 37 M68 54l13-17 M79 54l13-17 M108 55h13',
+    ),
+    'Postop-Mgmt-System' => array(
+        'title' => '术后康复管理',
+        'summary' => '结合知识图谱和检索增强生成，探索术后问答、康复计划与风险评估。',
+        'stack' => 'Python / FastAPI / Neo4j',
+        'drawing' => 'M32 21h96v54H32z M44 14h72v7 M42 31h18 M100 65h18 M80 15v-6',
+        'accent' => 'M19 49h40l7-11 8 22 10-32 8 24 6-8 5 5h38',
+    ),
+    'video-management' => array(
+        'title' => '影视管理前端',
+        'summary' => '在同一个后台管理影视资料、用户评论与收藏，并用图表查看播放数据。',
+        'stack' => 'Vue 3 / Vite / ECharts',
+        'drawing' => 'M31 14h98v62H31z M45 14v62m70-62v62 M36 24h4m-4 14h4m-4 14h4m-4 14h4 M120 24h4m-4 14h4m-4 14h4m-4 14h4',
+        'accent' => 'M69 28v34l28-17z',
+    ),
+    'Python_Final_Project' => array(
+        'title' => '学生选课系统',
+        'summary' => '浏览课程、查询剩余名额和管理选课记录。提交前校验课程容量和重复选课。',
+        'stack' => 'Python / Django / Bootstrap',
+        'drawing' => 'M25 35 80 13l55 22-55 22z M46 44v19q34 19 68 0V44 M46 55q34 19 68 0',
+        'accent' => 'M79 35h3l43 12v18 M122 73l3-8 3 8z',
+    ),
+);
+if ($portfolio_preview) {
+    $portfolio_items = array_slice($portfolio_items, 0, 3);
+}
 ?>
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo get_bloginfo("name"); ?> - Projects</title>
-    <!-- CSS 模块 -->
-    <link rel="stylesheet" href="<?php echo content_url("/mu-plugins/blog-custom/css"); ?>/variables.css">
-    <link rel="stylesheet" href="<?php echo content_url("/mu-plugins/blog-custom/css"); ?>/section.css">
-    <link rel="stylesheet" href="<?php echo content_url("/mu-plugins/blog-custom/css"); ?>/footer.css">
-    <link rel="stylesheet" href="<?php echo content_url("/mu-plugins/blog-custom/css"); ?>/responsive.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <style>
-        body, html { margin: 0 !important; padding: 0 !important; }
-        body {
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-        .main-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-        .projects-section {
-            flex: 1;
-        }
-        .projects-section .projects-header {
-            text-align: center;
-            margin-bottom: 80px;
-            padding-top: 60px;
-        }
-    </style>
-    <link rel="stylesheet" href="<?php echo content_url("/mu-plugins/blog-custom/css"); ?>/side-nav.css">
-    <link rel="stylesheet" href="<?php echo content_url("/mu-plugins/blog-custom/css"); ?>/mobile-nav.css">
-    <link rel="stylesheet" href="<?php echo content_url("/mu-plugins/blog-custom/css"); ?>/dark-mode.css">
-    <?php blog_custom_output_site_icon_links(); ?>
-</head>
-<body>
-    <!-- 主页面内容 -->
-    <div class="main-content visible" id="mainContent">
-        <!-- 竖屏模式顶部导航栏（汉堡菜单） -->
-        <nav class="mobile-nav" id="mobileNav">
-            <div class="mobile-nav-logo">
-                <a href="<?php echo home_url(); ?>" class="mobile-nav-logo-text">NCYOIGG</a>
+<section class="projects-section" id="projects" aria-labelledby="projects-title">
+    <div class="projects-container">
+        <header class="projects-header">
+            <div class="section-header-content">
+                <?php if ($portfolio_preview) : ?>
+                    <h2 class="section-title" id="projects-title">PROJECTS</h2>
+                <?php else : ?>
+                    <h1 class="section-title" id="projects-title">PROJECTS</h1>
+                <?php endif; ?>
+                <p class="section-subtitle"><?php echo $portfolio_preview ? '精选项目' : '个人项目与开源实践'; ?></p>
             </div>
-            <button class="mobile-nav-toggle" id="mobileNavToggle">
-                <span class="mobile-nav-toggle-line"></span>
-                <span class="mobile-nav-toggle-line"></span>
-                <span class="mobile-nav-toggle-line"></span>
-            </button>
-        </nav>
-
-        <!-- 竖屏模式导航菜单（展开状态） -->
-        <div class="mobile-nav-menu" id="mobileNavMenu">
-            <div class="mobile-nav-menu-header">
-                <span class="mobile-nav-menu-logo">NCYOIGG</span>
-                <button class="mobile-nav-menu-close" id="mobileNavMenuClose">
-                    <svg viewBox="0 0 24 24" width="24" height="24">
-                        <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2"/>
-                        <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2"/>
+            <?php if ($portfolio_preview) : ?>
+                <a href="<?php echo esc_url(home_url('/?section=projects')); ?>" class="view-more-btn" aria-label="查看全部项目">
+                    VIEW ALL
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14m-7-7 7 7-7 7"/>
                     </svg>
-                </button>
-            </div>
-            <div class="mobile-nav-menu-content">
-                <!-- Navigation Section -->
-                <div class="mobile-nav-section">
-                    <div class="mobile-nav-section-label">Navigation</div>
-                    <a href="<?php echo home_url(); ?>" class="mobile-nav-item">
-                        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                        <span>Home</span>
-                    </a>
-                    <a href="<?php echo home_url('/?section=articles'); ?>" class="mobile-nav-item">
-                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                        <span>Articles</span>
-                    </a>
-                    <a href="<?php echo home_url('/?section=projects'); ?>" class="mobile-nav-item active">
-                        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                        <span>Projects</span>
-                    </a>
-                    <a href="<?php echo home_url('/?section=about'); ?>" class="mobile-nav-item">
-                        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        <span>About</span>
-                    </a>
-                    <a href="<?php echo home_url('/?section=contact'); ?>" class="mobile-nav-item">
-                        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        <span>Contact</span>
-                    </a>
-                </div>
-
-                <div class="mobile-nav-divider"></div>
-
-                <!-- Quick Tools -->
-                <div class="mobile-nav-section">
-                    <div class="mobile-nav-section-label">Quick Tools</div>
-                    <a href="<?php echo home_url(); ?>#language" class="mobile-nav-item">
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                        <span>Language</span>
-                    </a>
-                    <div class="mobile-nav-item mobile-nav-dark-mode" data-action="darkMode">
-                        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                        <span>Dark Mode</span>
-                        <div class="mobile-nav-tri-state">
-                            <button class="mobile-nav-tri-state-btn active" data-value="off">
-                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-                            </button>
-                            <button class="mobile-nav-tri-state-btn" data-value="system">
-                                <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                            </button>
-                            <button class="mobile-nav-tri-state-btn" data-value="on">
-                                <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="mobile-nav-item mobile-nav-music" data-action="music">
-                        <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                        <span>Music</span>
-                        <div class="mobile-nav-switch-track">
-                            <div class="mobile-nav-switch-thumb"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mobile-nav-divider"></div>
-
-                <!-- Social -->
-                <div class="mobile-nav-section">
-                    <div class="mobile-nav-section-label">Social</div>
-                    <div class="mobile-nav-item mobile-nav-social" data-action="email" data-email="ncyoigg@qq.com">
-                        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        <span>Email</span>
-                    </div>
-                    <a href="https://space.bilibili.com/183373315" target="_blank" rel="noopener noreferrer" class="mobile-nav-item">
-                        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M7 7l3 3-3 3"/><path d="M17 7l-3 3 3 3"/><line x1="10" y1="13" x2="14" y2="13"/></svg>
-                        <span>Bilibili</span>
-                    </a>
-                    <a href="<?php echo esc_url(BLOG_CUSTOM_GITHUB_URL); ?>" target="_blank" rel="noopener noreferrer" class="mobile-nav-item">
-                        <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                        <span>GitHub</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- 左侧固定侧边导航栏 -->
-        <!-- Arknights Endfield Inspired Sidebar -->
-        <nav class="side-nav" id="sidebarNav">
-            <!-- HUD Decorations -->
-            <div class="nav-hud-corner top-left"></div>
-            <div class="nav-hud-corner top-right"></div>
-            <div class="nav-hud-corner bottom-left"></div>
-            <div class="nav-hud-corner bottom-right"></div>
-            <div class="nav-scan-line"></div>
-            <div class="ambient-glow"></div>
-
-            <!-- Logo -->
-            <div class="side-nav-logo">
-                <div class="logo-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                        <path d="M2 17l10 5 10-5"/>
-                        <path d="M2 12l10 5 10-5"/>
+                </a>
+            <?php else : ?>
+                <a href="<?php echo esc_url(BLOG_CUSTOM_GITHUB_URL . '?tab=repositories'); ?>" target="_blank" rel="noopener noreferrer" class="view-more-btn" aria-label="在 GitHub 查看全部公开仓库">
+                    GITHUB
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 19 19 5M5 5h14v14"/>
                     </svg>
-                </div>
-                <span class="logo-text">NCYOIGG</span>
-            </div>
-
-            <!-- Scrollable Menu -->
-            <div class="side-nav-menu">
-                <!-- Navigation Section -->
-                <div class="nav-section">
-                    <div class="nav-section-label">Navigation</div>
-                    <a href="<?php echo home_url(); ?>" class="nav-item">
-                        <div class="nav-icon">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                                <polyline points="9 22 9 12 15 12 15 22"/>
+                </a>
+            <?php endif; ?>
+        </header>
+        <ul class="portfolio-list">
+            <?php foreach ($portfolio_items as $repo => $item) : ?>
+                <li>
+                    <a class="portfolio-link" href="<?php echo esc_url(BLOG_CUSTOM_GITHUB_URL . '/' . $repo); ?>" target="_blank" rel="noopener noreferrer">
+                        <div class="portfolio-drawing" aria-hidden="true">
+                            <svg viewBox="0 0 160 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                                <path d="<?php echo esc_attr($item['drawing']); ?>"/>
+                                <path stroke="var(--color-accent)" stroke-width="3" d="<?php echo esc_attr($item['accent']); ?>"/>
                             </svg>
                         </div>
-                        <span class="nav-label">Home</span>
-                        <span class="nav-tooltip">Home</span>
-                    </a>
-                    <a href="<?php echo home_url('/?section=articles'); ?>" class="nav-item">
-                        <div class="nav-icon">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                <polyline points="14 2 14 8 20 8"/>
-                                <line x1="16" y1="13" x2="8" y2="13"/>
-                                <line x1="16" y1="17" x2="8" y2="17"/>
-                            </svg>
-                        </div>
-                        <span class="nav-label">Articles</span>
-                        <span class="nav-tooltip">Articles</span>
-                    </a>
-                    <a href="<?php echo home_url('/?section=projects'); ?>" class="nav-item active">
-                        <div class="nav-icon">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                                <line x1="8" y1="21" x2="16" y2="21"/>
-                                <line x1="12" y1="17" x2="12" y2="21"/>
-                            </svg>
-                        </div>
-                        <span class="nav-label">Projects</span>
-                        <span class="nav-tooltip">Projects</span>
-                    </a>
-                    <a href="<?php echo home_url('/?section=about'); ?>" class="nav-item">
-                        <div class="nav-icon">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                                <circle cx="12" cy="7" r="4"/>
-                            </svg>
-                        </div>
-                        <span class="nav-label">About</span>
-                        <span class="nav-tooltip">About</span>
-                    </a>
-                    <a href="<?php echo home_url('/?section=contact'); ?>" class="nav-item">
-                        <div class="nav-icon">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                                <polyline points="22,6 12,13 2,6"/>
-                            </svg>
-                        </div>
-                        <span class="nav-label">Contact</span>
-                        <span class="nav-tooltip">Contact</span>
-                    </a>
-                </div>
-
-                <div class="nav-divider"></div>
-
-                <!-- Quick Tools -->
-                <div class="nav-section">
-                    <div class="nav-section-label">Quick Tools</div>
-                    <a href="<?php echo home_url(); ?>#language" class="nav-item">
-                        <div class="nav-icon">
-                            <svg viewBox="0 0 24 24">
-                                <circle cx="12" cy="12" r="10"/>
-                                <line x1="2" y1="12" x2="22" y2="12"/>
-                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                            </svg>
-                        </div>
-                        <span class="nav-label">Language</span>
-                        <span class="nav-tooltip">Language</span>
-                    </a>
-                    <div class="nav-item nav-dark-mode" data-action="darkMode">
-                        <div class="nav-icon">
-                            <svg class="nav-dark-icon off" viewBox="0 0 24 24">
-                                <circle cx="12" cy="12" r="5"/>
-                                <line x1="12" y1="1" x2="12" y2="3"/>
-                                <line x1="12" y1="21" x2="12" y2="23"/>
-                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                                <line x1="1" y1="12" x2="3" y2="12"/>
-                                <line x1="21" y1="12" x2="23" y2="12"/>
-                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                            </svg>
-                            <svg class="nav-dark-icon system" viewBox="0 0 24 24" style="display:none">
-                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                                <line x1="8" y1="21" x2="16" y2="21"/>
-                                <line x1="12" y1="17" x2="12" y2="21"/>
-                            </svg>
-                            <svg class="nav-dark-icon on" viewBox="0 0 24 24" style="display:none">
-                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                            </svg>
-                        </div>
-                        <span class="nav-label">Dark Mode</span>
-                        <div class="nav-tri-state">
-                            <button class="nav-tri-state-btn active" data-value="off" title="Off">
-                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-                            </button>
-                            <button class="nav-tri-state-btn" data-value="system" title="System">
-                                <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                            </button>
-                            <button class="nav-tri-state-btn" data-value="on" title="On">
-                                <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="nav-item nav-music" data-action="music">
-                        <div class="nav-icon">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M9 18V5l12-2v13"/>
-                                <circle cx="6" cy="18" r="3"/>
-                                <circle cx="18" cy="16" r="3"/>
-                            </svg>
-                        </div>
-                        <span class="nav-label">Music</span>
-                        <div class="nav-music-status">
-                            <span class="nav-music-status-icon">♫</span>
-                        </div>
-                        <div class="nav-music-switch">
-                            <div class="nav-music-switch-track">
-                                <div class="nav-music-switch-thumb"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="nav-divider"></div>
-
-                <!-- Social -->
-                <div class="nav-section">
-                    <div class="nav-section-label">Social</div>
-                    <div class="nav-item nav-social" data-action="email" data-email="ncyoigg@qq.com">
-                        <div class="nav-icon">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                                <polyline points="22,6 12,13 2,6"/>
-                            </svg>
-                        </div>
-                        <span class="nav-label">Email</span>
-                        <span class="nav-tooltip">Email</span>
-                    </div>
-                    <a href="https://space.bilibili.com/183373315" target="_blank" rel="noopener noreferrer" class="nav-item">
-                        <div class="nav-icon">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="2" y="2" width="20" height="20" rx="5"/>
-                                <path d="M7 7l3 3-3 3"/>
-                                <path d="M17 7l-3 3 3 3"/>
-                                <line x1="10" y1="13" x2="14" y2="13"/>
-                            </svg>
-                        </div>
-                        <span class="nav-label">Bilibili</span>
-                        <span class="nav-tooltip">Bilibili</span>
-                    </a>
-                    <a href="<?php echo esc_url(BLOG_CUSTOM_GITHUB_URL); ?>" target="_blank" rel="noopener noreferrer" class="nav-item">
-                        <div class="nav-icon">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                            </svg>
-                        </div>
-                        <span class="nav-label">GitHub</span>
-                        <span class="nav-tooltip">GitHub</span>
-                    </a>
-                </div>
-
-                <!-- Data Readout -->
-                <div class="nav-data-readout">
-                    SYS: <span class="data-value">ONLINE</span> | v2.0
-                </div>
-            </div>
-
-            <!-- Bottom Section -->
-            <div class="side-nav-bottom">
-                <button class="nav-toggle-btn">
-                    <svg viewBox="0 0 24 24">
-                        <polyline points="15 18 9 12 15 6"/>
-                    </svg>
-                </button>
-            </div>
-        </nav>
-
-        <!-- Projects 区域 -->
-        <section class="projects-section" id="projects">
-            <div class="projects-container">
-                <div class="projects-header">
-                    <h2 class="section-title">PROJECTS</h2>
-                    <p class="section-subtitle">个人项目与开源贡献</p>
-                </div>
-
-                <div class="projects-grid">
-                    <!-- 预设项目卡片 1 -->
-                    <div class="project-card">
-                        <div class="project-card-image">
-                            <div class="project-card-placeholder">
-                                <svg viewBox="0 0 24 24" width="48" height="48">
-                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
-                                    <line x1="8" y1="21" x2="16" y2="21" stroke="currentColor" stroke-width="1.5"/>
-                                    <line x1="12" y1="17" x2="12" y2="21" stroke="currentColor" stroke-width="1.5"/>
+                        <div class="portfolio-copy">
+                            <div class="portfolio-heading">
+                                <?php if ($portfolio_preview) : ?>
+                                    <h3><?php echo esc_html($item['title']); ?></h3>
+                                <?php else : ?>
+                                    <h2><?php echo esc_html($item['title']); ?></h2>
+                                <?php endif; ?>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 19 19 5M5 5h14v14"/>
                                 </svg>
                             </div>
+                            <p><?php echo esc_html($item['summary']); ?></p>
+                            <span class="portfolio-stack"><?php echo esc_html($item['stack']); ?></span>
                         </div>
-                        <div class="project-card-content">
-                            <div class="project-card-tag">COMMING SOON</div>
-                            <h3 class="project-card-title">Blog Theme</h3>
-                            <p class="project-card-desc">工业科幻风格的个人博客主题，基于 WordPress 自定义开发。</p>
-                            <div class="project-card-footer">
-                                <span class="project-card-lang">
-                                    <span class="lang-dot php"></span>PHP
-                                </span>
-                                <span class="project-card-lang">
-                                    <span class="lang-dot css"></span>CSS
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 预设项目卡片 2 -->
-                    <div class="project-card">
-                        <div class="project-card-image">
-                            <div class="project-card-placeholder">
-                                <svg viewBox="0 0 24 24" width="48" height="48">
-                                    <path d="M12 2L2 7l10 5 10-5-10-5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
-                                    <path d="M2 17l10 5 10-5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-                                    <path d="M2 12l10 5 10-5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="project-card-content">
-                            <div class="project-card-tag">COMMING SOON</div>
-                            <h3 class="project-card-title">UI Component Library</h3>
-                            <p class="project-card-desc">面向未来的工业设计组件库，支持深色模式与动态主题。</p>
-                            <div class="project-card-footer">
-                                <span class="project-card-lang">
-                                    <span class="lang-dot js"></span>JavaScript
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 预设项目卡片 3 -->
-                    <div class="project-card">
-                        <div class="project-card-image">
-                            <div class="project-card-placeholder">
-                                <svg viewBox="0 0 24 24" width="48" height="48">
-                                    <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
-                                    <path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="1.5"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="project-card-content">
-                            <div class="project-card-tag">PLANNING</div>
-                            <h3 class="project-card-title">Open Source Tools</h3>
-                            <p class="project-card-desc">为开发者打造的效率工具集，提升开发体验与工作流程。</p>
-                            <div class="project-card-footer">
-                                <span class="project-card-lang">
-                                    <span class="lang-dot py"></span>Python
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="projects-empty-hint">
-                    <span class="hint-line"></span>
-                    <span class="hint-text">更多项目开发中，敬请期待...</span>
-                    <span class="hint-line"></span>
-                </div>
-            </div>
-        </section>
-
-        <!-- 底部区域 -->
-        <footer class="footer-section">
-            <div class="footer-content">
-                <div class="footer-logo"><?php echo strtoupper(get_bloginfo("name")); ?></div>
-                <div class="footer-text">&copy; <?php echo date("Y"); ?> <?php echo get_bloginfo("name"); ?>. All rights reserved.</div>
-            </div>
-        </footer>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
     </div>
-
-    <script src="<?php echo content_url("/mu-plugins/blog-custom/js"); ?>/side-nav.js"></script>
-    <script src="<?php echo content_url("/mu-plugins/blog-custom/js"); ?>/mobile-nav.js"></script>
-</body>
-</html>
+</section>

@@ -1,152 +1,68 @@
-/* ==================== 页面主标题区域 ==================== */
+/* 保留原画的明暗对比，标题与阅读入口放在左侧。 */
 .main-banner {
-    height: 100vh;
-    padding: 0 80px;
+    background: #232327 url('../static/images/bg_test.jpg') center / cover no-repeat;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: clamp(64px, 9vh, 116px) var(--gutter);
     display: flex;
     align-items: center;
-    justify-content: flex-start;
     position: relative;
-    overflow: hidden;
-    background-color: var(--color-white-dim);
-    background-image: url('../static/images/bg_test.jpg');
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    scroll-snap-align: start;
+    isolation: isolate;
+    color: #fff;
 }
-
-/* 滚动指示器 */
-.main-banner-scroll-hint {
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    opacity: 0;
-    animation: scrollHintFadeIn 1s ease 2.5s forwards;
-}
-
-.main-banner-scroll-hint span {
-    font-family: var(--font-family);
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: var(--color-gray);
-    text-transform: uppercase;
-}
-
-.main-banner-scroll-hint .scroll-arrow {
-    width: 20px;
-    height: 20px;
-    border-right: 2px solid var(--color-accent);
-    border-bottom: 2px solid var(--color-accent);
-    transform: rotate(45deg);
-    animation: scrollArrowBounce 2s ease-in-out infinite;
-}
-
-@keyframes scrollHintFadeIn {
-    to { opacity: 1; }
-}
-
-@keyframes scrollArrowBounce {
-    0%, 100% { transform: rotate(45deg) translateY(0); opacity: 0.4; }
-    50% { transform: rotate(45deg) translateY(6px); opacity: 1; }
-}
-
-.main-banner-content {
-    max-width: 600px;
-    width: 100%;
-    margin-left: -2%;
-    margin-top: -27%;
-}
-
-.main-banner-tag {
-    font-family: var(--font-family);
-    font-size: 12px;
-    letter-spacing: 4px;
-    color: var(--color-gray-light);
-    margin-bottom: 30px;
-    opacity: 0;
-    transform: translateX(-30px);
-    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.main-banner-tag.revealed {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-.main-banner-title {
-    font-family: var(--font-family);
-    font-size: clamp(48px, 8vw, 120px);
-    font-weight: 900;
-    line-height: 0.95;
-    letter-spacing: -2px;
-    color: var(--color-black);
-    margin-bottom: 40px;
-}
-
-.main-banner-title-line {
-    display: block;
-    opacity: 0;
-    transform: translateY(50px);
-    transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.main-banner-title-line.revealed {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.main-banner-title-line.accent {
-    color: var(--color-accent);
-}
-
-.main-banner-description {
-    font-size: 18px;
-    color: var(--color-white);
-    max-width: 500px;
-    line-height: 1.8;
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.main-banner-description.revealed {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* 装饰元素 - 已移除 */
-.main-banner-decoration {
-    display: none;
-}
-
-.deco-line {
-    width: 4px;
-    height: 100%;
-    background: var(--color-gray-lighter);
-    position: relative;
-}
-
-.deco-line::after {
+.main-banner::before {
     content: '';
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 60%;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, #0b0c10dc, #11121866 37%, transparent 68%), linear-gradient(0deg,#0909095e,transparent 32%);
+}
+.main-banner-tag, .banner-index {
+    font: 600 13px/1.2 var(--mono);
+    letter-spacing: .2em;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.main-banner-tag::before {
+    content: '';
+    width: 33px;
+    height: 16px;
+    display: inline-block;
+    background: repeating-linear-gradient(90deg, var(--color-accent) 0 7px, transparent 7px 12px);
+    transform: skew(-24deg);
+}
+.main-banner h1 {
+    font: 900 clamp(82px, 10vw, 164px)/.92 var(--display);
+    letter-spacing: -.055em;
+    margin: 32px 0 26px -.035em;
+    color: #fff;
+}
+.main-banner h1 span { display: block; color: var(--color-accent); }
+.main-banner-description {
+    max-width: 21em;
+    font-size: clamp(16px, 1.3vw, 19px);
+    line-height: 1.9;
+    text-wrap: balance;
+}
+.main-banner .banner-link {
+    margin-top: 34px;
+    color: #101113;
     background: var(--color-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 10px 20px;
+    text-decoration: none;
 }
-
-.deco-line:nth-child(2)::after {
-    height: 40%;
-    background: var(--color-red);
-}
-
-.deco-line:nth-child(3)::after {
-    height: 80%;
-    background: var(--color-blue);
+.banner-link span { font: 24px/1 var(--mono); }
+.banner-link:hover { background: #fff; }
+.banner-index { position: absolute; bottom: 5%; right: var(--gutter); }
+.banner-index i { width: 72px; height: 2px; background: linear-gradient(to right,var(--color-accent) 20%,#ffffff7a 20%); }
+@media (prefers-reduced-motion: no-preference) {
+    .banner-copy { animation: banner-enter .65s cubic-bezier(.2,.8,.3,1) both; }
+    @keyframes banner-enter { from { opacity: 0; transform: translateY(18px); } }
 }

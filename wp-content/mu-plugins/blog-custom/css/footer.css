@@ -1,28 +1,13 @@
-/* ==================== 底部区域 ==================== */
-.footer-section {
-    margin-top: auto; /* 自动推到底部 */
-    padding: 80px;
-    background: var(--color-black);
-    color: var(--color-white);
-}
-
+.footer-section { padding: 38px var(--gutter); color: #dedfe2; background: #111215; }
 .footer-content {
-    max-width: 1400px;
+    max-width: var(--wide);
+    margin-inline: auto;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    gap: 14px;
+    font: 13px/1.5 var(--mono);
 }
-
-.footer-logo {
-    font-family: var(--font-family);
-    font-size: 18px;
-    letter-spacing: 4px;
-    color: var(--color-accent);
-}
-
-.footer-text {
-    font-family: var(--font-family);
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: var(--color-gray-light);
-}
+.footer-content a { text-decoration: none; }
+.footer-content .footer-logo { color: var(--color-accent); font: 900 18px var(--display); letter-spacing: .06em; }
+.footer-content a:last-child { margin-left: auto; font-family: var(--font-family); }
+.footer-content a:hover { text-decoration: underline; }

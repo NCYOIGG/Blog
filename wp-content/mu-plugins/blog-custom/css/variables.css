@@ -1,113 +1,80 @@
-/* ==================== 字体定义 ==================== */
+/* 英文标题沿用站内字体，长段中文使用系统正文字重。 */
 @font-face {
-    font-family: 'HarmonyOS Sans SC';
-    src: url('../static/fonts/HarmonyOS_Sans_SC_Black.ttf') format('truetype');
+    font-family: 'HarmonyOS Latin';
+    src: url('../static/fonts/HarmonyOS-Latin.woff') format('woff');
     font-weight: 900;
-    font-style: normal;
     font-display: swap;
+    unicode-range: U+0020-007E;
 }
-
-/* ==================== 基础重置与变量 ==================== */
 :root {
-    /* 主色调 - 极简工业风（浅色主题） */
-    --color-black: #111111;
-    --color-dark: #222222;
-    --color-gray-dark: #333333;
-    --color-gray: #666666;
-    --color-gray-light: #999999;
-    --color-gray-lighter: #cccccc;
-    --color-white: #ffffff;
-    --color-white-dim: #f5f5f5;
-
-    /* 强调色 */
-    --color-accent: #FFFA00;
-    --color-accent-bright: #FFFA00;
-    --color-accent-dim: #CCCC00;
-
-    /* 高饱和彩色点缀 */
-    --color-red: #FF3333;
-    --color-blue: #0066FF;
-    --color-green: #00CC66;
-    --color-orange: #FF6600;
-
-    /* 字体 */
-    --font-family: 'HarmonyOS Sans SC', sans-serif;
-
-    /* 间距 */
-    --spacing-xs: 0.25rem;
-    --spacing-sm: 0.5rem;
-    --spacing-md: 1rem;
-    --spacing-lg: 2rem;
-    --spacing-xl: 4rem;
-    --spacing-2xl: 6rem;
-    --spacing-3xl: 8rem;
-
-    /* 过渡 */
-    --transition-fast: 150ms ease;
-    --transition-normal: 300ms ease;
-    --transition-slow: 500ms ease;
+    --color-black: #141518;
+    --color-dark: #25262a;
+    --color-gray-dark: #494b50;
+    --color-gray: #62646a;
+    --color-gray-lighter: #d5d6d8;
+    --color-white: #fff;
+    --color-white-dim: #f5f5f3;
+    --color-accent: #fffa00;
+    --font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+    --display: 'HarmonyOS Latin', var(--font-family);
+    --mono: 'Cascadia Mono', Consolas, monospace;
+    --transition-fast: 160ms ease;
+    --transition-normal: 280ms ease;
+    --rail: 90px;
+    --gutter: clamp(32px, 6vw, 110px);
+    --wide: 1120px;
 }
-
-* {
+:root.dark-mode {
+    color-scheme: dark;
+    --color-black: #f2f2ef;
+    --color-dark: #e0dfdc;
+    --color-gray-dark: #c4c5c8;
+    --color-gray: #b0b2b6;
+    --color-gray-lighter: #44454a;
+    --color-white: #191a1d;
+    --color-white-dim: #212226;
+    --color-accent: #ffe120;
+}
+html { scroll-behavior: smooth; }
+.blog-site, .blog-site * { box-sizing: border-box; }
+body.blog-site {
+    padding: 0 0 0 var(--rail);
     margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: var(--font-family);
-    background-color: var(--color-white);
+    background: var(--color-white);
     color: var(--color-black);
-    overflow-x: hidden;
-    line-height: 1.8;
-    margin: 0;
-    padding: 0;
+    font: 16px/1.7 var(--font-family);
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    transition: padding-left var(--transition-normal);
 }
-
-/* ==================== 暗色主题 ==================== */
-.dark-mode {
-    --color-black: #e8e8e8;
-    --color-dark: #d0d0d0;
-    --color-gray-dark: #b8b8b8;
-    --color-gray: #888888;
-    --color-gray-light: #666666;
-    --color-gray-lighter: #444444;
-    --color-white: #1a1a1a;
-    --color-white-dim: #222222;
-
-    --color-accent: #FFD600;
-    --color-accent-bright: #FFE033;
-    --color-accent-dim: #CCAB00;
-
-    background-color: var(--color-white);
-    color: var(--color-black);
+.blog-site :is(h1,h2,h3,h4,p,ul,figure) { margin: 0; }
+.blog-site :is(h1,h2,h3,h4) { font-family: var(--display); font-weight: 900; color: inherit; }
+.blog-site a { color: inherit; text-underline-offset: .25em; }
+.blog-site button { cursor: pointer; font: inherit; color: inherit; }
+.blog-site :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.blog-site ::selection { color: #111; background: var(--color-accent); }
+.blog-site main { flex: 1; min-width: 0; outline: none; }
+.skip-link {
+    position: fixed;
+    top: -90px;
+    left: 16px;
+    background: var(--color-accent);
+    color: #111 !important;
+    padding: 10px 20px;
+    z-index: 1200;
 }
-
-/* 暗色主题下 Projects 区域适配 */
-.dark-mode .project-card-image {
-    background: #2a2a2a;
+.skip-link:focus { top: 12px; }
+.blog-toast:not(:empty) {
+    position: fixed;
+    inset: auto 50% 30px auto;
+    transform: translateX(50%);
+    padding: 10px 22px;
+    font-size: 14px;
+    color: var(--color-white);
+    background: var(--color-black);
+    width: max-content;
+    max-width: 90vw;
+    z-index: 1100;
 }
-
-.dark-mode .project-card-tag {
-    background: #333;
-    color: var(--color-accent);
-}
-
-.dark-mode .project-card {
-    border-color: #333;
-}
-
-.dark-mode .project-card:hover {
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-}
-
-.dark-mode .lang-dot.php { background: #9999CC; }
-.dark-mode .lang-dot.css { background: #6699FF; }
-.dark-mode .lang-dot.js { background: #FFEE88; }
-.dark-mode .lang-dot.py { background: #6699CC; }

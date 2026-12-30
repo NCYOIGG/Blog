@@ -1,4 +1,5 @@
 .github-panel {
+    container-type: inline-size;
     margin-top: 32px;
     padding: clamp(16px, 3vw, 32px);
     min-width: 0;
@@ -26,16 +27,20 @@
 .github-scroll { overflow-x: auto; padding: 4px; margin: 12px -4px; scrollbar-width: thin; }
 .github-grid {
     display: grid;
-    min-width: 740px;
+    min-width: 0;
     grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
     grid-template-rows: 21px repeat(7, auto);
     gap: 4px;
     font: 12px/1.6 Consolas, monospace;
 }
 .github-grid span { white-space: nowrap; }
+.github-grid > * { grid-row: var(--row); grid-column: var(--column); }
+.github-panel a svg { vertical-align: middle; }
 .github-grid button, .github-scale i {
     display: block;
     background: var(--empty-day);
+    min-width: 0;
+    padding: 0;
     aspect-ratio: 1;
     border: none;
     border-radius: 2px;
@@ -53,3 +58,25 @@
 .github-caption { font: 13px/1.6 Consolas, monospace; color: var(--color-gray-dark); }
 .github-scale { gap: 4px; }
 .github-scale i { width: 12px; }
+
+/* 窄屏分段排列，始终显示一整年的记录。 */
+@container (max-width: 718px) {
+    .github-grid {
+        grid-template-columns: repeat(27, minmax(0, 1fr));
+        grid-template-rows: repeat(2, 26px repeat(7, auto));
+        gap: 3px;
+    }
+    .github-grid > * { grid-column: var(--small-column); grid-row: var(--small-row); }
+    .github-grid span { align-self: end; }
+}
+@container (max-width: 440px) {
+    .github-grid {
+        padding-right: 6px;
+        grid-template-columns: repeat(18, minmax(0, 1fr));
+        grid-template-rows: repeat(3, 26px repeat(7, auto));
+        gap: 2px;
+        font-size: 11px;
+    }
+    .github-grid > * { grid-column: var(--mini-column); grid-row: var(--mini-row); }
+    .github-panel .github-caption { font-size: 12px; }
+}
