@@ -2,7 +2,7 @@
 
 > 基于 WordPress 的个人博客自定义层，以工业科幻风格呈现文章、项目与个人信息。
 
-[在线访问](https://ncyoigg.top) · [GitHub 仓库](https://github.com/LazyOIGG/Blog)
+[在线访问](https://ncyoigg.top) · [GitHub 仓库](https://github.com/NCYOIGG/Blog)
 
 ## 项目亮点
 

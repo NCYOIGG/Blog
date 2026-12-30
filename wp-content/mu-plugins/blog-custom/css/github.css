@@ -1,0 +1,55 @@
+.github-panel {
+    margin-top: 32px;
+    padding: clamp(16px, 3vw, 32px);
+    min-width: 0;
+    background: var(--color-white);
+    color: var(--color-black);
+    border: 1px solid var(--color-gray-lighter);
+    --empty-day: #e8e9e5;
+}
+.dark-mode .github-panel { --empty-day: #343538; }
+.github-panel header, .github-caption:not([hidden]), .github-scale {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.github-panel h3 { font-size: 18px; }
+.github-panel a {
+    font: bold 14px Consolas, monospace;
+    text-underline-offset: 4px;
+    color: inherit;
+}
+.github-panel a:hover { background: var(--color-accent); color: #111; }
+.github-summary { font-size: 14px; color: var(--color-gray-dark); }
+.github-scroll { overflow-x: auto; padding: 4px; margin: 12px -4px; scrollbar-width: thin; }
+.github-grid {
+    display: grid;
+    min-width: 740px;
+    grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+    grid-template-rows: 21px repeat(7, auto);
+    gap: 4px;
+    font: 12px/1.6 Consolas, monospace;
+}
+.github-grid span { white-space: nowrap; }
+.github-grid button, .github-scale i {
+    display: block;
+    background: var(--empty-day);
+    aspect-ratio: 1;
+    border: none;
+    border-radius: 2px;
+}
+.github-grid button { cursor: crosshair; width: 100%; }
+.github-grid button:is(:hover,:focus-visible) { outline: 2px solid var(--color-black); outline-offset: 1px; }
+.github-panel [data-level="1"] { background: #e0e79e; }
+.github-panel [data-level="2"] { background: #e5db14; }
+.github-panel [data-level="3"] { background: #9b9314; }
+.github-panel [data-level="4"] { background: #33320b; }
+.dark-mode .github-panel [data-level="1"] { background: #635d22; }
+.dark-mode .github-panel [data-level="2"] { background: #979021; }
+.dark-mode .github-panel [data-level="3"] { background: #d1c527; }
+.dark-mode .github-panel [data-level="4"] { background: var(--color-accent); }
+.github-caption { font: 13px/1.6 Consolas, monospace; color: var(--color-gray-dark); }
+.github-scale { gap: 4px; }
+.github-scale i { width: 12px; }

@@ -40,6 +40,7 @@
     <link rel="stylesheet" href="<?php echo content_url("/mu-plugins/blog-custom/css"); ?>/side-nav.css">
     <link rel="stylesheet" href="<?php echo content_url("/mu-plugins/blog-custom/css"); ?>/mobile-nav.css">
     <link rel="stylesheet" href="<?php echo content_url("/mu-plugins/blog-custom/css"); ?>/dark-mode.css">
+    <link rel="stylesheet" href="<?php echo esc_url(BLOG_CUSTOM_URL); ?>/css/github.css">
     <?php blog_custom_output_site_icon_links(); ?>
 </head>
 <body>
@@ -136,11 +137,11 @@
                         <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                         <span>Email</span>
                     </div>
-                    <a href="https://space.bilibili.com/183373315" target="_blank" class="mobile-nav-item">
+                    <a href="https://space.bilibili.com/183373315" target="_blank" rel="noopener noreferrer" class="mobile-nav-item">
                         <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M7 7l3 3-3 3"/><path d="M17 7l-3 3 3 3"/><line x1="10" y1="13" x2="14" y2="13"/></svg>
                         <span>Bilibili</span>
                     </a>
-                    <a href="https://github.com/LazyOIGG" target="_blank" class="mobile-nav-item">
+                    <a href="<?php echo esc_url(BLOG_CUSTOM_GITHUB_URL); ?>" target="_blank" rel="noopener noreferrer" class="mobile-nav-item">
                         <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
                         <span>GitHub</span>
                     </a>
@@ -317,7 +318,7 @@
                         <span class="nav-label">Email</span>
                         <span class="nav-tooltip">Email</span>
                     </div>
-                    <a href="https://space.bilibili.com/183373315" target="_blank" class="nav-item">
+                    <a href="https://space.bilibili.com/183373315" target="_blank" rel="noopener noreferrer" class="nav-item">
                         <div class="nav-icon">
                             <svg viewBox="0 0 24 24">
                                 <rect x="2" y="2" width="20" height="20" rx="5"/>
@@ -329,7 +330,7 @@
                         <span class="nav-label">Bilibili</span>
                         <span class="nav-tooltip">Bilibili</span>
                     </a>
-                    <a href="https://github.com/LazyOIGG" target="_blank" class="nav-item">
+                    <a href="<?php echo esc_url(BLOG_CUSTOM_GITHUB_URL); ?>" target="_blank" rel="noopener noreferrer" class="nav-item">
                         <div class="nav-icon">
                             <svg viewBox="0 0 24 24">
                                 <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
@@ -372,11 +373,11 @@
                         </div>
                         <div class="about-stats">
                             <div class="stat-item">
-                                <div class="stat-value">LazyOIGG</div>
+                                <div class="stat-value">NCYOIGG</div>
                                 <div class="stat-label">GitHub Username</div>
                             </div>
                             <div class="stat-item">
-                                <div class="stat-value">ncyoigg</div>
+                                <div class="stat-value">NCYOIGG</div>
                                 <div class="stat-label">Blog Author</div>
                             </div>
                         </div>
@@ -426,6 +427,7 @@
                         </div>
                     </div>
                 </div>
+                <?php blog_custom_github_panel(); ?>
             </div>
         </section>
 
@@ -440,5 +442,6 @@
 
     <script src="<?php echo content_url("/mu-plugins/blog-custom/js"); ?>/side-nav.js"></script>
     <script src="<?php echo content_url("/mu-plugins/blog-custom/js"); ?>/mobile-nav.js"></script>
+    <script src="<?php echo esc_url(BLOG_CUSTOM_URL); ?>/js/github.js"></script>
 </body>
 </html>

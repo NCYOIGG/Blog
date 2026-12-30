@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="<?php echo content_url("/mu-plugins/blog-custom/css"); ?>/side-nav.css">
     <link rel="stylesheet" href="<?php echo content_url("/mu-plugins/blog-custom/css"); ?>/mobile-nav.css">
     <link rel="stylesheet" href="<?php echo content_url("/mu-plugins/blog-custom/css"); ?>/dark-mode.css">
-    <link rel="stylesheet" href="<?php echo content_url("/mu-plugins/blog-custom/css"); ?>/secret-link.css">
+    <link rel="stylesheet" href="<?php echo esc_url(BLOG_CUSTOM_URL); ?>/css/github.css">
     <?php blog_custom_output_site_icon_links(); ?>
 </head>
 <body>
@@ -165,11 +165,11 @@
                         <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                         <span>Email</span>
                     </div>
-                    <a href="https://space.bilibili.com/183373315" target="_blank" class="mobile-nav-item">
+                    <a href="https://space.bilibili.com/183373315" target="_blank" rel="noopener noreferrer" class="mobile-nav-item">
                         <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M7 7l3 3-3 3"/><path d="M17 7l-3 3 3 3"/><line x1="10" y1="13" x2="14" y2="13"/></svg>
                         <span>Bilibili</span>
                     </a>
-                    <a href="https://github.com/LazyOIGG" target="_blank" class="mobile-nav-item">
+                    <a href="<?php echo esc_url(BLOG_CUSTOM_GITHUB_URL); ?>" target="_blank" rel="noopener noreferrer" class="mobile-nav-item">
                         <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
                         <span>GitHub</span>
                     </a>
@@ -349,7 +349,7 @@
                     <span class="nav-label">Email</span>
                     <span class="nav-tooltip">Email</span>
                 </div>
-                <a href="https://space.bilibili.com/183373315" target="_blank" class="nav-item">
+                <a href="https://space.bilibili.com/183373315" target="_blank" rel="noopener noreferrer" class="nav-item">
                     <div class="nav-icon">
                         <svg viewBox="0 0 24 24">
                             <rect x="2" y="2" width="20" height="20" rx="5"/>
@@ -361,7 +361,7 @@
                     <span class="nav-label">Bilibili</span>
                     <span class="nav-tooltip">Bilibili</span>
                 </a>
-                <a href="https://github.com/LazyOIGG" target="_blank" class="nav-item">
+                <a href="<?php echo esc_url(BLOG_CUSTOM_GITHUB_URL); ?>" target="_blank" rel="noopener noreferrer" class="nav-item">
                     <div class="nav-icon">
                         <svg viewBox="0 0 24 24">
                             <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
@@ -622,19 +622,12 @@
                         <h2 class="section-title">ABOUT</h2>
                         <p class="section-subtitle">关于我</p>
                     </div>
-                    <div class="about-actions">
-                        <a href="<?php echo home_url('/?section=about'); ?>" class="view-more-btn" id="aboutViewMoreLink">
-                            <span>VIEW MORE</span>
-                            <svg viewBox="0 0 24 24" width="16" height="16">
-                                <path d="M5 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/>
-                            </svg>
-                        </a>
-                        <button class="secret-heart-trigger" id="secretHeartTrigger" type="button" aria-label="hidden signal" data-about-url="<?php echo home_url('/?section=about'); ?>" data-secret-url="<?php echo home_url('/?section=secret'); ?>">
-                            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-                                <path d="M12 20s-6.5-3.9-9-8.3C.8 7.8 3.1 4 6.7 4c2 0 3.4 1.1 4.2 2.3C11.7 5.1 13.1 4 15.1 4c3.6 0 5.9 3.8 3.7 7.7C16.5 16.1 12 20 12 20z" fill="currentColor"/>
-                            </svg>
-                        </button>
-                    </div>
+                    <a href="<?php echo home_url('/?section=about'); ?>" class="view-more-btn">
+                        <span>VIEW MORE</span>
+                        <svg viewBox="0 0 24 24" width="16" height="16">
+                            <path d="M5 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </a>
                 </div>
 
                 <div class="about-content">
@@ -645,11 +638,11 @@
                         </div>
                         <div class="about-stats">
                             <div class="stat-item">
-                                <div class="stat-value">LazyOIGG</div>
+                                <div class="stat-value">NCYOIGG</div>
                                 <div class="stat-label">GitHub Username</div>
                             </div>
                             <div class="stat-item">
-                                <div class="stat-value">ncyoigg</div>
+                                <div class="stat-value">NCYOIGG</div>
                                 <div class="stat-label">Blog Author</div>
                             </div>
                         </div>
@@ -699,6 +692,7 @@
                         </div>
                     </div>
                 </div>
+                <?php blog_custom_github_panel(); ?>
             </div>
         </section>
 
@@ -746,7 +740,7 @@
                             </div>
                             <div class="contact-card-content">
                                 <div class="contact-card-label">GitHub</div>
-                                <a href="https://github.com/LazyOIGG" target="_blank" class="contact-card-value contact-card-link">LazyOIGG</a>
+                                <a href="<?php echo esc_url(BLOG_CUSTOM_GITHUB_URL); ?>" target="_blank" rel="noopener noreferrer" class="contact-card-value contact-card-link">NCYOIGG</a>
                                 <div class="contact-card-hint">查看我的开源项目</div>
                             </div>
                         </div>
@@ -763,7 +757,7 @@
                             </div>
                             <div class="contact-card-content">
                                 <div class="contact-card-label">Bilibili</div>
-                                <a href="https://space.bilibili.com/183373315" target="_blank" class="contact-card-value contact-card-link">NCYOIGG</a>
+                                <a href="https://space.bilibili.com/183373315" target="_blank" rel="noopener noreferrer" class="contact-card-value contact-card-link">NCYOIGG</a>
                                 <div class="contact-card-hint">关注我的动态</div>
                             </div>
                         </div>
@@ -788,6 +782,6 @@
     <script src="<?php echo content_url("/mu-plugins/blog-custom/js"); ?>/main.js"></script>
     <script src="<?php echo content_url("/mu-plugins/blog-custom/js"); ?>/side-nav.js"></script>
     <script src="<?php echo content_url("/mu-plugins/blog-custom/js"); ?>/mobile-nav.js"></script>
-    <script src="<?php echo content_url("/mu-plugins/blog-custom/js"); ?>/secret-link.js"></script>
+    <script src="<?php echo esc_url(BLOG_CUSTOM_URL); ?>/js/github.js"></script>
 </body>
 </html>

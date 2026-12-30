@@ -2,17 +2,37 @@
 /**
  * Plugin Name: Blog Custom Content
  * Description: 从 Blog 主题迁移的自定义内容，包含页面模板、样式和脚本。
- * Version: 1.0.1
- * Author: ncyoi
+ * Version: 1.1.0
+ * Author: NCYOIGG
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-define('BLOG_CUSTOM_VERSION', '1.0.1');
+define('BLOG_CUSTOM_VERSION', '1.1.0');
 define('BLOG_CUSTOM_DIR', plugin_dir_path(__FILE__) . 'blog-custom');
 define('BLOG_CUSTOM_URL', plugin_dir_url(__FILE__) . 'blog-custom');
+
+define('BLOG_CUSTOM_GITHUB_USER', 'NCYOIGG');
+define('BLOG_CUSTOM_GITHUB_URL', 'https://github.com/' . BLOG_CUSTOM_GITHUB_USER);
+require_once BLOG_CUSTOM_DIR . '/github.php';
+
+// 只统一博主的公开署名，保留其他作者及后台登录名。
+add_filter('the_author', function ($name) {
+    return strcasecmp((string) get_the_author_meta('user_nicename'), BLOG_CUSTOM_GITHUB_USER) === 0
+        ? BLOG_CUSTOM_GITHUB_USER : $name;
+});
+add_filter('rest_prepare_user', function ($response, $user, $request) {
+    if ($request->get_param('context') !== 'edit' && strcasecmp($user->user_nicename, BLOG_CUSTOM_GITHUB_USER) === 0) {
+        $data = $response->get_data();
+        if (isset($data['name'])) {
+            $data['name'] = BLOG_CUSTOM_GITHUB_USER;
+            $response->set_data($data);
+        }
+    }
+    return $response;
+}, 10, 3);
 
 function blog_custom_get_site_icon_url($size = 512) {
     $available_sizes = array(16, 32, 180, 192, 512);
@@ -135,7 +155,7 @@ function blog_custom_enqueue_assets() {
         'side-nav'     => 'css/side-nav.css',
         'mobile-nav'   => 'css/mobile-nav.css',
         'dark-mode'    => 'css/dark-mode.css',
-        'secret-link'  => 'css/secret-link.css',
+        'github'       => 'css/github.css',
         'responsive'   => 'css/responsive.css',
     );
 
@@ -174,8 +194,8 @@ function blog_custom_enqueue_assets() {
     );
 
     wp_enqueue_script(
-        'blog-custom-secret-link',
-        BLOG_CUSTOM_URL . '/js/secret-link.js',
+        'blog-custom-github',
+        BLOG_CUSTOM_URL . '/js/github.js',
         array(),
         BLOG_CUSTOM_VERSION,
         true
@@ -286,15 +306,6 @@ function blog_custom_template_redirect() {
     // Contact 页面模板
     if ($page_param === 'contact' || $request_uri === 'contact' || is_page('contact') || is_page_template('template-contact.php')) {
         $custom_template = BLOG_CUSTOM_DIR . '/template-contact.php';
-        if (file_exists($custom_template)) {
-            include($custom_template);
-            exit;
-        }
-    }
-
-    // 隐藏连接演示页面
-    if ($page_param === 'secret' || $request_uri === 'secret' || is_page('secret') || is_page_template('template-secret-tcp.php')) {
-        $custom_template = BLOG_CUSTOM_DIR . '/template-secret-tcp.php';
         if (file_exists($custom_template)) {
             include($custom_template);
             exit;

@@ -103,3 +103,9 @@
 ### 模板未生效
 - 确认 `template-main.php` 和 `template-articles.php` 文件存在
 - 检查 WordPress 后台 → 设置 → 固定链接，点击"保存更改"刷新
+
+## GitHub 贡献日历
+
+服务端从环境变量 `BLOG_GITHUB_TOKEN` 或 `BLOG_GITHUB_TOKEN_FILE` 指向的站外令牌文件读取凭据。也可以在本机的 `github.local.php` 中返回该文件的绝对路径，文件已由 Git 忽略。只需要读取 GitHub 贡献日历的权限。
+
+首页和关于页共用只返回日期与贡献统计的接口。成功后缓存 6 小时，请求失败时保留上次数据并在 10 分钟后允许重试。缺少凭据时仍可通过个人主页链接查看记录。
