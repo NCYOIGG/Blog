@@ -230,6 +230,20 @@ add_action('wp', function () {
     }
 });
 
+// PHP 内置服务器会提前解码 PATH_INFO，导致 WordPress 无法从原始地址中分离 index.php。
+// 仅在两者编码不一致时，让 WordPress 直接用原始请求路径匹配固定链接。
+add_filter('do_parse_request', function ($parse) {
+    if (!$parse || PHP_SAPI !== 'cli-server' || empty($_SERVER['PATH_INFO'])) {
+        return $parse;
+    }
+
+    $path = wp_parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    if (is_string($path) && strpos($path, '%') !== false && rawurldecode($path) === $_SERVER['SCRIPT_NAME'] . $_SERVER['PATH_INFO']) {
+        unset($_SERVER['PATH_INFO']);
+    }
+    return $parse;
+});
+
 // 复用同一套页面外壳。白名单兼容查询参数、固定链接和旧页面模板。
 function blog_custom_template_redirect() {
     if (is_admin() || is_feed() || is_embed() || is_trackback()) {
