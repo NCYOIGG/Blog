@@ -284,6 +284,10 @@ function blog_custom_template_redirect() {
     if (!$blog_view && $section !== '' && is_front_page()) {
         $blog_view = 'missing';
     }
+    // 指定为文章列表的页面会被 WordPress 当作博客索引，此时 is_page() 返回 false。
+    if (!$blog_view && is_home() && !is_front_page() && get_queried_object_id() === (int) get_option('page_for_posts')) {
+        $blog_view = 'articles';
+    }
     if (!$blog_view && (is_author() || is_category() || is_tag() || is_date() || is_search())) {
         $blog_view = 'archive';
     }
